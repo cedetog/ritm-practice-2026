@@ -1,0 +1,17 @@
+services:
+  ritm:
+    build: .
+    ports:
+      - "127.0.0.1:8080:3000"
+    environment:
+      APP_ORIGIN: "${APP_ORIGIN:?Set the public HTTPS origin}"
+      SESSION_SECRET: "${SESSION_SECRET:?Set a random secret}"
+      ADMIN_EMAIL: "${ADMIN_EMAIL:-}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+      TRUST_PROXY: "1"
+    volumes:
+      - ritm-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  ritm-data:
