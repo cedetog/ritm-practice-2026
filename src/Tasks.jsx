@@ -196,7 +196,7 @@ export default function Tasks({ user, announce }) {
       <section className="task-panel" aria-label="Список задач">
         <form className="toolbar" onSubmit={event => { event.preventDefault(); update({ q: search.trim() }) }}>
           <div className="search-field">
-            <input aria-label="Поиск задач" placeholder="Поиск по названию или описанию" value={search} maxLength={120} onChange={event => setSearch(event.target.value)} />
+            <input aria-label="Поиск задач" placeholder="Название или описание" value={search} maxLength={120} onChange={event => setSearch(event.target.value)} />
             <button type="submit" className="icon-button" aria-label="Найти"><Search size={18} aria-hidden="true" /></button>
           </div>
           <select aria-label="Фильтр по статусу" value={filters.status} onChange={event => update({ status: event.target.value })}><option value="">Все статусы</option>{Object.entries(STATUSES).map(([v, n]) => <option value={v} key={v}>{n}</option>)}</select>
