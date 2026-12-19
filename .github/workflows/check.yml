@@ -18,3 +18,32 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - name: Контейнер и сохранение данных
+        shell: bash
+        run: |
+          set -euo pipefail
+          export APP_ORIGIN=https://ritm.example.test
+          export SESSION_SECRET="$(openssl rand -hex 32)"
+          export CHECK_PASSWORD="$(openssl rand -hex 18)"
+          export COMPOSE_PROJECT_NAME="ritm-ci-$GITHUB_RUN_ID"
+          trap 'docker compose down -v' EXIT
+          docker compose config -q
+          docker compose up -d --build --wait --wait-timeout 60
+          curl --fail --show-error --silent http://127.0.0.1:8080/api/health
+          node --input-type=module -e '
+            const result = await fetch("http://127.0.0.1:8080/api/auth/register", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({name:"Run Test",email:"check@example.test",password:process.env.CHECK_PASSWORD})
+            });
+            if (result.status !== 201 || !result.headers.get("set-cookie").includes("Secure")) process.exitCode = 1;
+          '
+          docker compose up -d --force-recreate --wait --wait-timeout 60
+          node --input-type=module -e '
+            const result = await fetch("http://127.0.0.1:8080/api/auth/login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({email:"check@example.test",password:process.env.CHECK_PASSWORD})
+            });
+            if (result.status !== 200) process.exitCode = 1;
+          '
