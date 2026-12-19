@@ -196,7 +196,6 @@ export default function Tasks({ user, announce }) {
       <section className="task-panel" aria-label="Список задач">
         <form className="toolbar" onSubmit={event => { event.preventDefault(); update({ q: search.trim() }) }}>
           <div className="search-field">
-            <Search size={18} aria-hidden="true" />
             <input aria-label="Поиск задач" placeholder="Поиск по названию или описанию" value={search} maxLength={120} onChange={event => setSearch(event.target.value)} />
             <button type="submit" className="icon-button" aria-label="Найти"><Search size={18} aria-hidden="true" /></button>
           </div>
@@ -208,8 +207,8 @@ export default function Tasks({ user, announce }) {
         {list.loading ? <div className="empty" role="status"><span className="loader" />Загрузка задач…</div> : list.error ?
           <div className="empty"><Message error={list.error} /><button className="button secondary" onClick={() => setVersion(previous => previous + 1)}>Повторить</button></div> :
           list.rows.length ? (
-            <table className="task-table">
-              <thead><tr><th>Задача</th><th>Категория</th><th>Статус</th><th>Срок</th><th><span className="sr-only">Действия</span></th></tr></thead>
+            <table className="task-table" role="table">
+              <thead><tr><th scope="col">Задача</th><th scope="col">Категория</th><th scope="col">Статус</th><th scope="col">Срок</th><th scope="col"><span className="sr-only">Действия</span></th></tr></thead>
               <tbody>
                 {list.rows.map(task => (
                   <tr key={task.id}>

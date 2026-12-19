@@ -84,7 +84,6 @@ svg { flex-shrink: 0; }
 .toolbar { padding: 12px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
 .toolbar select { font-size: .84rem; }
 .search-field { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; padding: 0 3px 0 11px; border: 1px solid #d8e1d8; background: #fbfcfa; border-radius: 10px; color: #486459; }
-.search-field > svg { display: none; }
 .search-field input { border: 0; background: transparent; padding-left: 0; }
 .search-field input:focus-visible { outline-offset: -2px; }
 .search-field button { width: 39px; min-height: 38px; flex-basis: 39px; }
@@ -179,7 +178,7 @@ dialog::backdrop { background: #11291ec2; }
   .stat { grid-template-columns: 40px 1fr; align-items: center; column-gap: 9px; }
   .stat-icon { grid-row: span 2; }
   .toolbar { padding: 14px; }
-  .task-table tr { grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto; padding: 10px 14px; }
+  .task-table tr { grid-template-columns: minmax(0,2fr) minmax(128px,1.1fr) minmax(120px,1fr) minmax(82px,.85fr) auto; padding: 10px 14px; }
   .task-table .task-name { grid-column: auto; }
   .mobile-label { display: none; }
   .profile-name { display: grid; color: #f2f8f2; min-width: 0; }
@@ -205,7 +204,6 @@ dialog::backdrop { background: #11291ec2; }
   .stat strong { font-size: 1.83rem; }
   .toolbar { display: grid; grid-template-columns: minmax(185px,2fr) repeat(3,minmax(113px,1fr)) auto; align-items: center; }
   .search-field { grid-column: auto; }
-  .search-field > svg { display: block; }
   .task-table { display: table; table-layout: fixed; }
   .task-table thead { display: table-header-group; width: auto; height: auto; position: static; clip: auto; background: #f4f7f3; }
   .task-table tbody { display: table-row-group; }

@@ -22,9 +22,13 @@ export function Dialog({ title, children, onClose, busy = false }) {
   const id = useId()
   useEffect(() => {
     const node = dialog.current
+    const opener = document.activeElement
     node.showModal()
     node.querySelector('[data-autofocus]')?.focus()
-    return () => { if (node.open) node.close() }
+    return () => {
+      if (node.open) node.close()
+      if (opener?.isConnected) opener.focus()
+    }
   }, [])
   return (
     <dialog ref={dialog} aria-labelledby={id} onCancel={event => {
