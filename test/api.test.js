@@ -100,6 +100,10 @@ test('FR-05/08/10: постраничный поиск без учёта рег�
   assert.deepEqual(first.data.data.map(t => t.title), ['Интерфейс Гамма', 'Интерфейс Бета'])
   assert.deepEqual(second.data.data.map(t => t.title), ['Интерфейс Альфа'])
   assert.equal((await request('/tasks?page=0', { cookie: aliceCookie })).status, 400)
+  const older = await createTask('Tie first', { dueDate: '2027-01-05' })
+  const newer = await createTask('Tie second', { dueDate: '2027-01-05' })
+  const tied = await request('/tasks?q=tie&sort=due', { cookie: aliceCookie })
+  assert.deepEqual(tied.data.data.map(t => t.id), [newer.data.data.id, older.data.data.id])
 })
 
 test('FR-06/07/09: создание, чтение, обновление и удаление своей задачи', async () => {
