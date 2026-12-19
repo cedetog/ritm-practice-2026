@@ -3,6 +3,7 @@ import helmet from 'helmet'
 import { resolve } from 'node:path'
 import { createAuth } from './auth.js'
 import { categoriesRouter } from './categories.js'
+import { tasksRouter } from './tasks.js'
 import { errorResponse, HttpError, item } from './http.js'
 
 export async function createApplication(db, config) {
@@ -40,6 +41,7 @@ export async function createApplication(db, config) {
   })
   api.use('/auth', auth.router)
   api.use('/categories', categoriesRouter(db, auth))
+  api.use('/tasks', tasksRouter(db, auth))
   api.use(() => { throw new HttpError(404, 'ENDPOINT_NOT_FOUND', 'Маршрут API не найден.') })
   app.use('/api', api)
   if (config.staticDir) {
